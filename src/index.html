@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2025-26 NFL Football Playoff Bracket</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f9f9f9;
+          min-height: 100vh;           /* full viewport height */
+          margin: 0;                   /* remove default margins */
+          display: flex;               /* enable flexbox */
+          justify-content: center;     /* horizontal centering */
+          padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        h3 {
+            text-align: center;
+        }
+
+        form {
+          background: #fff;
+          padding: 15px;
+          border-radius: 8px;
+          max-width: 400px;
+          width: 100%;                 /* makes it responsive */
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input[type="radio"] { margin-right: 8px; }
+        label { font-size: 16px; color: #555; cursor: pointer; }
+        button {
+          display: block;
+          width: 100%;
+          padding: 10px;
+          margin-top: 15px;
+          background-color: #007BFF;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+
+    </style>
+</head>
+
+<body>
+<form id="bracketForm">
+    <h1>2025-26 NFL Football Playoff Bracket</h1>
+
+    <!-- gets the name -->
+    <label for="name">Name:</label>
+    <input type="text" id="name" minlength="2" required name="name"><br><br>
+
+    <!-- gets the email -->
+    <label for="email">Email:</label>
+    <input type="email" id="email" required name="email"><br><br>
+
+    <!-- AFC Wild Card 2 vs 7 -->
+    <h3>AFC Wild Card Game 1</h3>
+    <fieldset>
+        <label><input type="radio" id="a2" name="aWC2v7" required value="2"> 2) New England Patriots</label><br>
+        <label><input type="radio" id="a7" name="aWC2v7" required value="7"> 7) Los Angeles Chargers</label>
+    </fieldset>
+
+    <!-- AFC Wild Card 3 vs 6 -->
+    <h3>AFC Wild Card Game 2</h3>
+    <fieldset>
+        <label><input type="radio" id="a3" name="aWC3v6" required value="3"> 3) Jacksonville Jaguars</label><br>
+        <label><input type="radio" id="a6" name="aWC3v6" required value="6"> 6) Buffalo Bills</label>
+    </fieldset>
+
+    <!-- AFC Wild Card 4 vs 5 -->
+    <h3>AFC Wild Card Game 3</h3>
+    <fieldset>
+        <label><input type="radio" id="a4" name="aWC4v5" required value="4"> 4) Pittsburgh Steelers</label><br>
+        <label><input type="radio" id="a5" name="aWC4v5" required value="5"> 5) Houston Texans</label>
+    </fieldset>
+
+    <!-- NFC Wild Card 2 vs 7 -->
+    <h3>NFC Wild Card Game 1</h3>
+    <fieldset>
+        <label><input type="radio" id="n2" name="nWC2v7" required value="12"> 2) Chicago Bears</label><br>
+        <label><input type="radio" id="n7" name="nWC2v7" required value="17"> 7) Green Bay Packers</label>
+    </fieldset>
+
+    <!-- NFC Wild Card 3 vs 6 -->
+    <h3>NFC Wild Card Game 2</h3>
+    <fieldset>
+        <label><input type="radio" id="n3" name="nWC3v6" required value="13"> 3) Philadelphia Eagles</label><br>
+        <label><input type="radio" id="n6" name="nWC3v6" required value="16"> 6) San Francisco 49ers</label>
+    </fieldset>
+
+    <!-- NFC Wild Card 4 vs 5 -->
+    <h3>NFC Wild Card Game 3</h3>
+    <fieldset>
+        <label><input type="radio" id="n4" name="nWC4v5" required value="14"> 4) Carolina Panthers</label><br>
+        <label><input type="radio" id="n5" name="nWC4v5" required value="15"> 5) Los Angeles Rams</label>
+    </fieldset>
+
+    <!-- AFC Divisional 1 vs lowest -->
+    <h3>AFC Divisional Game 1</h3>
+    <fieldset>
+        <input type="radio" id="a1" name="aD1" required value="1">
+        <label for="a1" id="labelA1">1) Denver Broncos</label><br>
+
+        <input type="radio" id="aLow" name="aD1" required value="0">
+        <label for="aLow" id="labelALow">Lowest Winner of Wild Card</label>
+    </fieldset>
+
+    <!-- AFC Divisional highest vs next highest -->
+    <h3>AFC Divisional Game 2</h3>
+    <fieldset>
+        <input type="radio" id="aH1" name="aD2" required value="0">
+        <label for="aH1" id="labelAH1">Winner of Wild Card</label><br>
+
+        <input type="radio" id="aH2" name="aD2" required value="0">
+        <label for="aH2" id="labelAH2">Winner of Wild Card</label>
+    </fieldset>
+
+    <!-- NFC Divisional 1 vs lowest -->
+    <h3>NFC Divisional Game 1</h3>
+    <fieldset>
+        <input type="radio" id="n1" name="nD1" required value="11">
+        <label for="n1" id="labelN1">1) Seattle Seahawks</label><br>
+
+        <input type="radio" id="nLow" name="nD1" required value="0">
+        <label for="nLow" id="labelNLow">Lowest Winner of Wild Card</label>
+    </fieldset>
+
+    <!-- NFC Divisional highest vs next highest -->
+    <h3>NFC Divisional Game 2</h3>
+    <fieldset>
+        <input type="radio" id="nH1" name="nD2" required value="0">
+        <label for="nH1" id="labelNH1">Winner of Wild Card</label><br>
+
+        <input type="radio" id="nH2" name="nD2" required value="0">
+        <label for="nH2" id="labelNH2">Winner of Wild Card</label>
+    </fieldset>
+
+    <!-- AFC Championship -->
+    <h3>AFC Championship</h3>
+    <fieldset>
+        <input type="radio" id="aC1" name="aC" required value="0">
+        <label for="aC1" id="labelAC1">Winner of Divisional Game 1</label><br>
+
+        <input type="radio" id="aC2" name="aC" required value="0">
+        <label for="aC2" id="labelAC2">Winner of Divisional Game 2</label>
+    </fieldset>
+
+    <!-- NFC Championship -->
+    <h3>NFC Championship</h3>
+    <fieldset>
+        <input type="radio" id="nC1" name="nC" required value="0">
+        <label for="nC1" id="labelNC1">Winner of Divisional Game 1</label><br>
+
+        <input type="radio" id="nC2" name="nC" required value="0">
+        <label for="nC2" id="labelNC2">Winner of Divisional Game 2</label>
+    </fieldset>
+
+    <!-- NFC Championship -->
+    <h3>Super Bowl</h3>
+    <fieldset>
+        <input type="radio" id="a" name="sb" required value="0">
+        <label for="a" id="labelA">Winner of AFC Championship</label><br>
+
+        <input type="radio" id="n" name="sb" required value="0">
+        <label for="n" id="labelN">Winner of NFC Championship</label>
+    </fieldset>
+
+    <!-- gets the final score of sb -->
+    <h3>Final score of Super Bowl</h3>
+    <fieldset>
+        <h6>Please format as high-low --- like 21-3 and 10-7</h6>
+        <label for="score">Final Score</label>
+        <input type="text" id="score" required name="score">
+    </fieldset>
+
+    <h3>Coin Flip</h3>
+    <fieldset>
+        <input type="radio" id="heads" name="flip" required value="heads">
+        <label for="heads">Heads</label><br>
+        <input type="radio" id="tails" name="flip" required value="tails">
+        <label for="tails">Tails</label>
+    </fieldset>
+
+    <br>
+    <input type="submit" id="bSubmit" value="Done">
+</form>
+
+<script>
+    //Wild Card to Divisional
+
+    const labelALow = document.getElementById('labelALow');
+    const labelAH1 = document.getElementById('labelAH1');
+    const labelAH2 = document.getElementById('labelAH2');
+
+    const labelNLow = document.getElementById('labelNLow');
+    const labelNH1 = document.getElementById('labelNH1');
+    const labelNH2 = document.getElementById('labelNH2');
+
+    const aWC2v7 = document.querySelectorAll('input[name="aWC2v7"]');
+    const aWC3v6 = document.querySelectorAll('input[name="aWC3v6"]');
+    const aWC4v5 = document.querySelectorAll('input[name="aWC4v5"]');
+
+    const nWC2v7 = document.querySelectorAll('input[name="nWC2v7"]');
+    const nWC3v6 = document.querySelectorAll('input[name="nWC3v6"]');
+    const nWC4v5 = document.querySelectorAll('input[name="nWC4v5"]');
+
+    const aLow = document.getElementById('aLow');
+    const aH1 = document.getElementById('aH1');
+    const aH2 = document.getElementById('aH2');
+
+    const nLow = document.getElementById('nLow');
+    const nH1 = document.getElementById('nH1');
+    const nH2 = document.getElementById('nH2');
+
+    aWC2v7.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const awc1 = getChecked('aWC2v7');
+            const awc2 = getChecked('aWC3v6');
+            const awc3 = getChecked('aWC4v5');
+
+            //const awc1 = aWC2v7.value;
+            //const awc2 = aWC3v6.value;
+            //const awc3 = aWC4v5.value;
+
+            if(awc1 == 2) {
+                labelAH1.textContent = '2) New England Patriots';
+                aH1.value = 2;
+                if(awc2 == 3) {
+                    labelAH2.textContent = '3) Jacksonville Jaguars';
+                    aH2.value = 3;
+                    if (awc3 == 4) {
+                        labelALow.textContent = '4) Pittsburgh Steelers';
+                        aLow.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelALow.textContent = '5) Houston Texans';
+                        aLow.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelALow.textContent = '6) Buffalo Bills';
+                    aLow.value = 6;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (awc1 == 7) {
+                labelALow.textContent = '7) Los Angeles Chargers';
+                aLow.value = 7;
+                if(awc2 == 3) {
+                    labelAH1.textContent = '3) Jacksonville Jaguars';
+                    aH1.value = 3;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelAH2.textContent = '6) Buffalo Bills';
+                    aH2.value = 6;
+                    if (awc3 == 4) {
+                        labelAH1.textContent = '4) Pittsburgh Steelers';
+                        aH1.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH1.textContent = '5) Houston Texans';
+                        aH1.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    aWC3v6.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const awc1 = getChecked('aWC2v7');
+            const awc2 = getChecked('aWC3v6');
+            const awc3 = getChecked('aWC4v5');
+
+            if(awc1 == 2) {
+                labelAH1.textContent = '2) New England Patriots';
+                aH1.value = 2;
+                if(awc2 == 3) {
+                    labelAH2.textContent = '3) Jacksonville Jaguars';
+                    aH2.value = 3;
+                    if (awc3 == 4) {
+                        labelALow.textContent = '4) Pittsburgh Steelers';
+                        aLow.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelALow.textContent = '5) Houston Texans';
+                        aLow.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelALow.textContent = '6) Buffalo Bills';
+                    aLow.value = 6;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (awc1 == 7) {
+                labelALow.textContent = '7) Los Angeles Chargers';
+                aLow.value = 7;
+                if(awc2 == 3) {
+                    labelAH1.textContent = '3) Jacksonville Jaguars';
+                    aH1.value = 3;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelAH2.textContent = '6) Buffalo Bills';
+                    aH2.value = 6;
+                    if (awc3 == 4) {
+                        labelAH1.textContent = '4) Pittsburgh Steelers';
+                        aH1.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH1.textContent = '5) Houston Texans';
+                        aH1.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    aWC4v5.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const awc1 = getChecked('aWC2v7');
+            const awc2 = getChecked('aWC3v6');
+            const awc3 = getChecked('aWC4v5');
+
+            if(awc1 == 2) {
+                labelAH1.textContent = '2) New England Patriots';
+                aH1.value = 2;
+                if(awc2 == 3) {
+                    labelAH2.textContent = '3) Jacksonville Jaguars';
+                    aH2.value = 3;
+                    if (awc3 == 4) {
+                        labelALow.textContent = '4) Pittsburgh Steelers';
+                        aLow.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelALow.textContent = '5) Houston Texans';
+                        aLow.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelALow.textContent = '6) Buffalo Bills';
+                    aLow.value = 6;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (awc1 == 7) {
+                labelALow.textContent = '7) Los Angeles Chargers';
+                aLow.value = 7;
+                if(awc2 == 3) {
+                    labelAH1.textContent = '3) Jacksonville Jaguars';
+                    aH1.value = 3;
+                    if (awc3 == 4) {
+                        labelAH2.textContent = '4) Pittsburgh Steelers';
+                        aH2.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH2.textContent = '5) Houston Texans';
+                        aH2.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (awc2 == 6) {
+                    labelAH2.textContent = '6) Buffalo Bills';
+                    aH2.value = 6;
+                    if (awc3 == 4) {
+                        labelAH1.textContent = '4) Pittsburgh Steelers';
+                        aH1.value = 4;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    } else if (awc3 == 5) {
+                        labelAH1.textContent = '5) Houston Texans';
+                        aH1.value = 5;
+                        clearRadioGroup('aD1')
+                        clearRadioGroup('aD2')
+                        clearRadioGroup('aC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    nWC2v7.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const nwc1 = getChecked('nWC2v7');
+            const nwc2 = getChecked('nWC3v6');
+            const nwc3 = getChecked('nWC4v5');
+
+            if(nwc1 == 12) {
+                labelNH1.textContent = '2) Chicago Bears';
+                nH1.value = 12;
+                if(nwc2 == 13) {
+                    labelNH2.textContent = '3) Philadelphia Eagles';
+                    nH2.value = 13;
+                    if (nwc3 == 14) {
+                        labelNLow.textContent = '4) Carolina Panthers';
+                        nLow.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNLow.textContent = '5) Los Angeles Rams';
+                        nLow.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNLow.textContent = '6) San Francisco 49ers';
+                    nLow.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (nwc1 == 17) {
+                labelNLow.textContent = '7) Green Bay Packers';
+                nLow.value = 17;
+                if(nwc2 == 13) {
+                    labelNH1.textContent = '3) Philadelphia Eagles';
+                    nH1.value = 13;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNH2.textContent = '6) San Francisco 49ers';
+                    nH2.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH1.textContent = '4) Carolina Panthers';
+                        nH1.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH1.textContent = '5) Los Angeles Rams';
+                        nH1.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    nWC3v6.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const nwc1 = getChecked('nWC2v7');
+            const nwc2 = getChecked('nWC3v6');
+            const nwc3 = getChecked('nWC4v5');
+
+            if(nwc1 == 12) {
+                labelNH1.textContent = '2) Chicago Bears';
+                nH1.value = 12;
+                if(nwc2 == 13) {
+                    labelNH2.textContent = '3) Philadelphia Eagles';
+                    nH2.value = 13;
+                    if (nwc3 == 14) {
+                        labelNLow.textContent = '4) Carolina Panthers';
+                        nLow.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNLow.textContent = '5) Los Angeles Rams';
+                        nLow.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNLow.textContent = '6) San Francisco 49ers';
+                    nLow.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (nwc1 == 17) {
+                labelNLow.textContent = '7) Green Bay Packers';
+                nLow.value = 17;
+                if(nwc2 == 13) {
+                    labelNH1.textContent = '3) Philadelphia Eagles';
+                    nH1.value = 13;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNH2.textContent = '6) San Francisco 49ers';
+                    nH2.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH1.textContent = '4) Carolina Panthers';
+                        nH1.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH1.textContent = '5) Los Angeles Rams';
+                        nH1.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    nWC4v5.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const nwc1 = getChecked('nWC2v7');
+            const nwc2 = getChecked('nWC3v6');
+            const nwc3 = getChecked('nWC4v5');
+
+            if(nwc1 == 12) {
+                labelNH1.textContent = '2) Chicago Bears';
+                nH1.value = 12;
+                if(nwc2 == 13) {
+                    labelNH2.textContent = '3) Philadelphia Eagles';
+                    nH2.value = 13;
+                    if (nwc3 == 14) {
+                        labelNLow.textContent = '4) Carolina Panthers';
+                        nLow.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNLow.textContent = '5) Los Angeles Rams';
+                        nLow.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNLow.textContent = '6) San Francisco 49ers';
+                    nLow.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            } else if (nwc1 == 17) {
+                labelNLow.textContent = '7) Green Bay Packers';
+                nLow.value = 17;
+                if(nwc2 == 13) {
+                    labelNH1.textContent = '3) Philadelphia Eagles';
+                    nH1.value = 13;
+                    if (nwc3 == 14) {
+                        labelNH2.textContent = '4) Carolina Panthers';
+                        nH2.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH2.textContent = '5) Los Angeles Rams';
+                        nH2.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                } else if (nwc2 == 16) {
+                    labelNH2.textContent = '6) San Francisco 49ers';
+                    nH2.value = 16;
+                    if (nwc3 == 14) {
+                        labelNH1.textContent = '4) Carolina Panthers';
+                        nH1.value = 14;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    } else if (nwc3 == 15) {
+                        labelNH1.textContent = '5) Los Angeles Rams';
+                        nH1.value = 15;
+                        clearRadioGroup('nD1')
+                        clearRadioGroup('nD2')
+                        clearRadioGroup('nC')
+                        clearRadioGroup('sb')
+                    }
+                }
+            }
+
+        });
+    });
+
+    function getChecked(name) {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : null;
+    }
+
+    //Divisional to Championship
+
+    const aD1 = document.querySelectorAll('input[name="aD1"]');
+    const aD2 = document.querySelectorAll('input[name="aD2"]');
+    const nD1 = document.querySelectorAll('input[name="nD1"]');
+    const nD2 = document.querySelectorAll('input[name="nD2"]');
+
+    const labelAC1 = document.getElementById('labelAC1');
+    const labelAC2 = document.getElementById('labelAC2');
+    const labelNC1 = document.getElementById('labelNC1');
+    const labelNC2 = document.getElementById('labelNC2');
+
+    const aC1 = document.getElementById('aC1');
+    const aC2 = document.getElementById('aC2');
+    const nC1 = document.getElementById('nC1');
+    const nC2 = document.getElementById('nC2');
+
+    aD1.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const ad1 = getChecked('aD1');
+
+            if (ad1 == 1)
+            {
+                labelAC1.textContent = '1) Denver Broncos';
+                aC1.value = 1;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad1 == 4)
+            {
+                labelAC1.textContent = '4) Pittsburgh Steelers';
+                aC1.value = 4;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad1 == 5)
+            {
+                labelAC1.textContent = '5) Houston Texans';
+                aC1.value = 5;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad1 == 6)
+            {
+                labelAC1.textContent = '6) Buffalo Bills';
+                aC1.value = 6;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad1 == 7)
+            {
+                labelAC1.textContent = '7) Los Angeles Chargers';
+                aC1.value = 7;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            }
+        });
+    });
+
+    aD2.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const ad2 = getChecked('aD2');
+
+            if (ad2 == 2)
+            {
+                labelAC2.textContent = '2) New England Patriots';
+                aC2.value = 2;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad2 == 4)
+            {
+                labelAC2.textContent = '4) Pittsburgh Steelers';
+                aC2.value = 4;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad2 == 5)
+            {
+                labelAC2.textContent = '5) Houston Texans';
+                aC2.value = 5;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad2 == 6)
+            {
+                labelAC2.textContent = '6) Buffalo Bills';
+                aC2.value = 6;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            } else if (ad2 == 3)
+            {
+                labelAC2.textContent = '3) Jacksonville Jaguars';
+                aC2.value = 3;
+                clearRadioGroup('aC')
+                clearRadioGroup('sb')
+            }
+        });
+    });
+
+    nD1.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const nd1 = getChecked('nD1');
+
+            if (nd1 == 11)
+            {
+                labelNC1.textContent = '1) Seattle Seahawks';
+                nC1.value = 11;
+                clearRadioGroup('nC')
+                clearRadioGroup('sb')
+            } else if (nd1 == 14)
+            {
+                labelNC1.textContent = '4) Carolina Panthers';
+                nC1.value = 14;
+                clearRadioGroup('nC')
+                clearRadioGroup('sb')
+            } else if (nd1 == 15)
+            {
+                labelNC1.textContent = '5) Los Angeles Rams';
+                nC1.value = 15;
+                clearRadioGroup('nC')
+                clearRadioGroup('sb')
+            } else if (nd1 == 16)
+            {
+                labelNC1.textContent = '6) San Francisco 49ers';
+                nC1.value = 16;
+                clearRadioGroup('nC')
+                clearRadioGroup('sb')
+            } else if (nd1 == 17)
+            {
+                labelNC1.textContent = '7) Green Bay Packers';
+                nC1.value = 17;
+                clearRadioGroup('nC')
+                clearRadioGroup('sb')
+            }
+        });
+    });
+
+    nD2.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const nd2 = getChecked('nD2');
+
+            if (nd2 == 12)
+            {
+                labelNC2.textContent = '2) Chicago Bears';
+                nC2.value = 12;
+            } else if (nd2 == 14)
+            {
+                labelNC2.textContent = '4) Carolina Panthers';
+                nC2.value = 14;
+            } else if (nd2 == 15)
+            {
+                labelNC2.textContent = '5) Los Angeles Rams';
+                nC2.value = 15;
+            } else if (nd2 == 16)
+            {
+                labelNC2.textContent = '6) San Francisco 49ers';
+                nC2.value = 16;
+            } else if (nd2 == 13)
+            {
+                labelNC2.textContent = '3) Philadelphia Eagles';
+                nC2.value = 13;
+            }
+            clearRadioGroup('nC')
+            clearRadioGroup('sb')
+        });
+    });
+
+    //Championship to Super Bowl
+
+    const aC = document.querySelectorAll('input[name="aC"]');
+    const nC = document.querySelectorAll('input[name="nC"]');
+
+    const labelA = document.getElementById('labelA');
+    const labelN = document.getElementById('labelN');
+
+    const a = document.getElementById('a');
+    const n = document.getElementById('n');
+
+    aC.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const w = getChecked('aC');
+
+            if (w == 1)
+            {
+                labelA.textContent = '1) Denver Broncos';
+                a.value = 1;
+            } else if (w == 2)
+            {
+                labelA.textContent = '2) New England Patriots';
+                a.value = 2;
+            } else if (w == 3)
+            {
+                labelA.textContent = '3) Jacksonville Jaguars';
+                a.value = 3;
+            } else if (w == 4)
+            {
+                labelA.textContent = '4) Pittsburgh Steelers';
+                a.value = 4;
+            } else if (w == 5)
+            {
+                labelA.textContent = '5) Houston Texans';
+                a.value = 5;
+            } else if (w == 6)
+            {
+                labelA.textContent = '6) Buffalo Bills';
+                a.value = 6;
+            } else if (w == 7)
+            {
+                labelA.textContent = '7) Los Angeles Chargers';
+                a.value = 7;
+            }
+            clearRadioGroup('sb')
+        });
+    });
+
+    nC.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const w = getChecked('nC');
+
+            if (w == 11)
+            {
+                labelN.textContent = '1) Seattle Seahawks';
+                n.value = 11;
+            } else if (w == 12)
+            {
+                labelN.textContent = '2) Chicago Bears';
+                n.value = 12;
+            } else if (w == 13)
+            {
+                labelN.textContent = '3) Philadelphia Eagles';
+                n.value = 13;
+            } else if (w == 14)
+            {
+                labelN.textContent = '4) Carolina Panthers';
+                n.value = 14;
+            } else if (w == 15)
+            {
+                labelN.textContent = '5) Los Angeles Rams';
+                n.value = 15;
+            } else if (w == 16)
+            {
+                labelN.textContent = '6) San Francisco 49ers';
+                n.value = 16;
+            } else if (w == 17)
+            {
+                labelN.textContent = '7) Green Bay Packers';
+                n.value = 17;
+            }
+            clearRadioGroup('sb')
+        });
+    });
+
+    function clearRadioGroup(name) {
+        document.querySelectorAll(`input[type="radio"][name="${name}"]`)
+            .forEach(r => r.checked = false);
+    }
+</script>
+
+<script>
+    document.getElementById('bracketForm').addEventListener('submit', async (e) => {
+        const b = document.getElementById('bSubmit');
+        b.hidden = true;
+
+        e.preventDefault();                               // prevent native GET to Work.html
+        const formData = Object.fromEntries(new FormData(e.target).entries());
+        console.log('Submitting:', formData);
+
+        try {
+            const res = await fetch(
+                'https://script.google.com/macros/s/AKfycbwcaJNuxl7ebRaWwBgPdfmsuMsPUVKcxhlsN3d-jG35TL0Ztn0ARp2jnd2oS4yrVRdoFg/exec',
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // avoid preflight
+                redirect: 'follow',                                        // follow GAS 302
+                body: JSON.stringify(formData)
+            }
+            );
+            const text = await res.text(); // final content after redirect
+            console.log('Server reply:', text);
+            alert('Submitted!');
+        } catch (err) {
+            console.error('Submit failed:', err);
+            alert('Submit failed—see console.');
+        }
+    });
+</script>
+
+</body>
+</html>
